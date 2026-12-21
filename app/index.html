@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#2a1712" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="회의 녹음" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>AI 회의 녹음기</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="vendor/marked.min.js"></script>
+  <script src="vendor/purify.min.js"></script>
+</head>
+<body>
+  <!-- 배경: 따뜻한 색의 흐릿한 그라데이션 -->
+  <div class="backdrop" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i></div>
+
+  <!-- 아이콘 (선 아이콘) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21.5M8.5 21.5h7"/></symbol>
+      <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8.5 5.5v13M15.5 5.5v13"/></symbol>
+      <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.2v13.6a.8.8 0 0 0 1.2.7l10.6-6.8a.8.8 0 0 0 0-1.4L9.2 4.5A.8.8 0 0 0 8 5.2z"/></symbol>
+      <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="11" height="11" rx="2.5"/></symbol>
+      <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></symbol>
+      <symbol id="i-back" viewBox="0 0 24 24"><path d="M14.5 5.5 8 12l6.5 6.5"/></symbol>
+      <symbol id="i-more" viewBox="0 0 24 24"><path d="M5.5 12h.01M12 12h.01M18.5 12h.01" stroke-width="3"/></symbol>
+      <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 5.5V5a1.5 1.5 0 0 0-1.5-1.5H6A1.5 1.5 0 0 0 4.5 5v8A1.5 1.5 0 0 0 6 14.5h.5"/></symbol>
+      <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 3.5v11M8 7.5l4-4 4 4M5.5 12.5V18a2.5 2.5 0 0 0 2.5 2.5h8a2.5 2.5 0 0 0 2.5-2.5v-5.5"/></symbol>
+      <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3M19.5 4.5v4h-4"/></symbol>
+      <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4.5 7h15M9.5 7V4.5h5V7M6.5 7l1 12.5h9l1-12.5M10 11v5M14 11v5"/></symbol>
+      <symbol id="i-audio" viewBox="0 0 24 24"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 11v2"/></symbol>
+      <symbol id="i-notes" viewBox="0 0 24 24"><rect x="5" y="3.5" width="14" height="17" rx="2.5"/><path d="M9 8.5h6M9 12h6M9 15.5h3.5"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></symbol>
+      <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8"/></symbol>
+      <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3.5c.6 4.2 2.3 5.9 6.5 6.5-4.2.6-5.9 2.3-6.5 6.5-.6-4.2-2.3-5.9-6.5-6.5 4.2-.6 5.9-2.3 6.5-6.5z"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    </defs>
+  </svg>
+
+  <!-- 녹음 중 다른 화면에 있을 때 -->
+  <button id="recBanner" class="rec-banner glass hidden"><span class="live-dot"></span>녹음 중 <span id="bannerTime">00:00</span><span class="banner-go">돌아가기</span></button>
+
+  <!-- ================= 홈 ================= -->
+  <section id="view-home" class="view">
+    <header class="top">
+      <span class="brand">AI Meeting Notes</span>
+      <button id="settingsBtn" class="circle glass" aria-label="설정"><svg class="ic"><use href="#i-sliders"/></svg></button>
+    </header>
+    <h1 class="display">나의<br>회의 기록</h1>
+    <div id="dayStrip" class="day-strip"></div>
+    <div id="searchBox" class="search glass hidden">
+      <svg class="ic"><use href="#i-search"/></svg>
+      <input id="searchInput" placeholder="제목·내용 검색" />
+      <button id="searchClose" class="bare" aria-label="닫기"><svg class="ic"><use href="#i-close"/></svg></button>
+    </div>
+    <div id="keyWarning" class="card glass notice hidden">
+      <span class="tag">시작하기</span>
+      <p>Gemini API 키를 먼저 설정해 주세요.</p>
+      <button class="pill" data-go="#/settings">설정하기</button>
+    </div>
+    <ul id="meetingList" class="cards"></ul>
+
+    <nav class="dock glass">
+      <button id="showAllBtn" class="dock-btn" aria-label="전체 보기"><svg class="ic"><use href="#i-grid"/></svg></button>
+      <button id="fab" class="cta">새 녹음<svg class="ic"><use href="#i-mic"/></svg></button>
+      <button id="searchBtn" class="dock-btn" aria-label="검색"><svg class="ic"><use href="#i-search"/></svg></button>
+    </nav>
+  </section>
+
+  <!-- ================= 녹음 ================= -->
+  <section id="view-record" class="view hidden">
+    <header class="top">
+      <button class="circle glass back" data-go="#/" aria-label="뒤로"><svg class="ic"><use href="#i-back"/></svg></button>
+      <span class="brand">Recording</span>
+      <span class="circle-spacer"></span>
+    </header>
+
+    <div class="card glass hero">
+      <div class="hero-row">
+        <span id="recTag" class="tag">대기 중</span>
+        <span id="recMeta" class="meta"></span>
+      </div>
+      <input id="titleInput" class="hero-title" placeholder="회의 제목 (비우면 AI가 작성)" />
+      <div id="timer" class="timer">00:00</div>
+      <canvas id="meter" width="600" height="90"></canvas>
+      <div class="rule"></div>
+      <div class="label">상태</div>
+      <div id="recStatus" class="status"></div>
+    </div>
+
+    <div class="seg-tabs glass">
+      <button class="seg active" data-pane="live-transcript">실시간 전사</button>
+      <button class="seg" data-pane="live-notes">AI 노트</button>
+    </div>
+    <div id="live-transcript" class="pane card glass transcript"><p class="muted">녹음을 시작하면 약 1분 단위로 AI가 받아 적습니다.</p></div>
+    <div id="live-notes" class="pane card glass hidden">
+      <div class="pane-actions">
+        <button class="chip" data-copy="liveNotes"><svg class="ic"><use href="#i-copy"/></svg>복사</button>
+        <button class="chip" data-share="liveNotes"><svg class="ic"><use href="#i-share"/></svg>공유</button>
+      </div>
+      <div id="liveNotesBody" class="md"><p class="muted">AI가 녹음 내용을 주기적으로 정리합니다.</p></div>
+    </div>
+
+    <nav class="dock glass">
+      <button id="pauseBtn" class="dock-btn" aria-label="일시정지" disabled><svg class="ic"><use href="#i-pause"/></svg></button>
+      <button id="startBtn" class="cta">녹음 시작<svg class="ic"><use href="#i-mic"/></svg></button>
+      <button id="stopBtn" class="cta hidden">종료 · 정리<svg class="ic"><use href="#i-stop"/></svg></button>
+      <button id="notesToggle" class="dock-btn" aria-label="AI 노트 보기"><svg class="ic"><use href="#i-notes"/></svg></button>
+    </nav>
+  </section>
+
+  <!-- ================= 상세 ================= -->
+  <section id="view-detail" class="view hidden">
+    <header class="top">
+      <button class="circle glass back" data-go="#/" aria-label="뒤로"><svg class="ic"><use href="#i-back"/></svg></button>
+      <span class="brand">Meeting</span>
+      <button id="menuBtn" class="circle glass" aria-label="메뉴"><svg class="ic"><use href="#i-more"/></svg></button>
+    </header>
+    <div id="menu" class="menu glass hidden">
+      <button id="shareTextBtn"><svg class="ic"><use href="#i-share"/></svg>회의록 공유</button>
+      <button id="copyBtn"><svg class="ic"><use href="#i-copy"/></svg>회의록 복사</button>
+      <button id="shareNotesBtn"><svg class="ic"><use href="#i-notes"/></svg>AI 노트 공유</button>
+      <button id="shareAudioBtn"><svg class="ic"><use href="#i-audio"/></svg>녹음 파일 공유</button>
+      <button id="deleteBtn" class="danger"><svg class="ic"><use href="#i-trash"/></svg>삭제</button>
+    </div>
+
+    <div class="detail-head">
+      <div class="hero-row"><span id="detailTag" class="tag">회의록</span><span id="detailMeta" class="meta"></span></div>
+      <textarea id="detailTitle" class="display-input" rows="1" spellcheck="false"></textarea>
+    </div>
+
+    <div id="playerBox" class="player glass">
+      <button id="playBtn" class="play" aria-label="재생"><svg class="ic"><use href="#i-play"/></svg></button>
+      <div class="track"><input id="seek" type="range" min="0" max="1000" value="0" /></div>
+      <span id="playTime" class="play-time">00:00</span>
+      <audio id="player" preload="metadata"></audio>
+    </div>
+
+    <div class="seg-tabs glass">
+      <button class="seg active" data-pane="d-minutes">회의록</button>
+      <button class="seg" data-pane="d-notes">AI 노트</button>
+      <button class="seg" data-pane="d-transcript">전체 전사</button>
+    </div>
+    <div id="d-minutes" class="pane card glass">
+      <div class="regen">
+        <input id="instructions" placeholder="추가 요청 (예: 더 짧게, 영어로)" />
+        <button id="regenBtn" class="pill">생성</button>
+      </div>
+      <div id="minutes" class="md"></div>
+    </div>
+    <div id="d-notes" class="pane card glass hidden">
+      <div class="pane-actions">
+        <button class="chip" data-copy="notes"><svg class="ic"><use href="#i-copy"/></svg>복사</button>
+        <button class="chip" data-share="notes"><svg class="ic"><use href="#i-share"/></svg>공유</button>
+      </div>
+      <div id="detailNotes" class="md"></div>
+    </div>
+    <div id="d-transcript" class="pane card glass hidden">
+      <div class="pane-actions">
+        <button class="chip" data-copy="transcript"><svg class="ic"><use href="#i-copy"/></svg>복사</button>
+        <button class="chip" data-share="transcript"><svg class="ic"><use href="#i-share"/></svg>공유</button>
+      </div>
+      <div id="detailTranscript" class="transcript"></div>
+    </div>
+  </section>
+
+  <!-- ================= 설정 ================= -->
+  <section id="view-settings" class="view hidden">
+    <header class="top">
+      <button class="circle glass back" data-go="#/" aria-label="뒤로"><svg class="ic"><use href="#i-back"/></svg></button>
+      <span class="brand">Settings</span>
+      <span class="circle-spacer"></span>
+    </header>
+    <h1 class="display">설정</h1>
+
+    <div class="card glass form">
+      <span class="tag">Gemini</span>
+      <label>API 키
+        <input id="apiKey" type="password" autocomplete="off" placeholder="AI Studio에서 발급한 키" />
+      </label>
+      <p class="muted">aistudio.google.com 에서 무료로 발급할 수 있습니다. 키는 이 휴대폰에만 저장됩니다.</p>
+      <button id="checkKeyBtn" class="chip wide"><svg class="ic"><use href="#i-check"/></svg>키 확인 · 모델 불러오기</button>
+      <div id="keyStatus" class="status"></div>
+    </div>
+
+    <div class="card glass form">
+      <span class="tag">AI 모델</span>
+      <label>실시간 전사 · 노트
+        <select id="liveModel"></select>
+      </label>
+      <label>최종 회의록
+        <select id="finalModel"></select>
+      </label>
+      <p class="muted">기본값(Flash-Lite)이 가장 빠릅니다. Flash · Pro 모델은 혼잡할 때 회의록 하나에 몇 분씩 걸릴 수 있습니다.</p>
+    </div>
+
+    <div class="card glass form">
+      <span class="tag">녹음</span>
+      <label>AI 전송 주기
+        <select id="interval">
+          <option value="30">30초 · 빠름, 요청 많음</option>
+          <option value="60">60초 · 권장</option>
+          <option value="120">2분 · 무료 한도 절약</option>
+        </select>
+      </label>
+      <label>회의 언어
+        <select id="language">
+          <option value="한국어">한국어</option>
+          <option value="English">English</option>
+          <option value="日本語">日本語</option>
+          <option value="中文">中文</option>
+          <option value="자동 감지">자동 감지 (여러 언어)</option>
+        </select>
+      </label>
+      <p class="muted">무료 API는 분당·일일 요청 한도가 있습니다. 한도에 걸리면 기다렸다가 자동으로 다시 보냅니다. 무료 등급에서는 입력 내용이 Google의 제품 개선에 사용될 수 있습니다.</p>
+    </div>
+
+    <nav class="dock glass dock-single">
+      <button id="saveSettingsBtn" class="cta">저장<svg class="ic"><use href="#i-check"/></svg></button>
+    </nav>
+  </section>
+
+  <div id="toast" class="toast glass hidden"></div>
+  <script src="app.js"></script>
+</body>
+</html>

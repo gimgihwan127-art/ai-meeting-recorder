@@ -108,6 +108,7 @@ footer{padding-block:0 calc(40px + env(safe-area-inset-bottom,0px));font-size:13
 <div class="backdrop" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11.5M7 11l5 5 5-5M5 20h14"/></symbol>
+ <symbol id="i-go" viewBox="0 0 24 24"><path d="M5 12h13.5M13 6.5 18.5 12 13 17.5"/></symbol>
  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21.5M8.5 21.5h7"/></symbol>
  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M19.5 14.5A7.5 7.5 0 0 1 9.5 4.5a7.5 7.5 0 1 0 10 10z"/></symbol>
  <symbol id="i-notes" viewBox="0 0 24 24"><rect x="5" y="3.5" width="14" height="17" rx="2.5"/><path d="M9 8.5h6M9 12h6M9 15.5h3.5"/></symbol>
@@ -122,15 +123,15 @@ footer{padding-block:0 calc(40px + env(safe-area-inset-bottom,0px));font-size:13
 
  <header class="hero">
   <div>
-   <span class="tag glass"><span class="dot"></span>Android 앱 · 무료</span>
+   <span class="tag glass"><span class="dot"></span>Android 앱 · iPhone 웹앱 · 무료</span>
    <h1>회의는 녹음만,<br>정리는 AI가.</h1>
    <p class="lead">말하는 동안 화자를 구분해 받아 적고, 1분마다 핵심을 노트로 정리합니다. 회의가 끝나면 결정 사항과 할 일까지 담긴 회의록이 바로 완성됩니다.</p>
    <div class="dl">
     <a class="cta" id="dlBtn" href="AI-Meeting-Recorder.apk" download>앱 다운로드<svg class="ic"><use href="#i-down"/></svg></a>
-    <a class="ghost" href="#install">설치 방법 보기</a>
+    <a class="ghost" id="iosBtn" href="app/">iPhone에서 사용하기</a>
    </div>
-   <div class="fine">Android 7.0 이상 · 버전 1.3 · 9.8MB</div>
-   <div class="note glass" id="iosNote" hidden>iPhone·iPad에서는 설치할 수 없습니다. 안드로이드 휴대폰에서 이 페이지를 열어 주세요.</div>
+   <div class="fine" id="dlFine">Android 7.0 이상 · 버전 1.3 · 9.8MB · iPhone은 Safari 웹앱</div>
+   <div class="note glass" id="iosNote" hidden>iPhone에서는 앱 파일 대신 웹앱으로 씁니다. 버튼을 눌러 연 뒤 Safari의 공유 버튼에서 <b>홈 화면에 추가</b>를 누르면 앱처럼 설치됩니다.</div>
   </div>
   <div class="phone">
    <img src="img/home.webp" alt="앱 홈 화면: 날짜별 회의 목록과 새 녹음 버튼" />
@@ -176,6 +177,19 @@ footer{padding-block:0 calc(40px + env(safe-area-inset-bottom,0px));font-size:13
  </div>
 </section>
 
+<section id="iphone">
+ <div class="wrap">
+  <h2>iPhone에서는 웹앱으로</h2>
+  <p class="sub">App Store 없이 Safari에서 바로 씁니다. 홈 화면에 추가하면 아이콘이 생기고 앱처럼 전체 화면으로 열립니다.</p>
+  <div class="steps">
+   <div class="step glass"><div class="n">1</div><h3>Safari로 열기</h3><p>iPhone의 <b>Safari</b>에서 <a href="app/">웹앱 열기</a>를 누릅니다. 카카오톡 안에서 열렸다면 오른쪽 아래 메뉴에서 "Safari로 열기"를 고르세요.</p></div>
+   <div class="step glass"><div class="n">2</div><h3>홈 화면에 추가</h3><p>아래 가운데의 <b>공유 버튼</b>을 누르고 <b>홈 화면에 추가</b>를 고릅니다. 이제 홈 화면의 아이콘으로 열면 됩니다.</p></div>
+   <div class="step glass"><div class="n">3</div><h3>Gemini 키 입력</h3><p><a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio</a>에서 무료 키를 받아 앱 설정에 붙여넣고, 처음 녹음할 때 마이크를 허용합니다.</p></div>
+  </div>
+  <div class="note glass" style="max-width:none;margin-top:16px"><b>iPhone 사용 시 주의:</b> iPhone은 웹앱을 화면 밖에서 실행하지 않습니다. 녹음하는 동안에는 앱을 화면에 띄워 두세요(녹음 중에는 화면이 자동으로 꺼지지 않습니다). 화면을 잠그거나 다른 앱으로 가면 그동안은 녹음되지 않고, 돌아오면 이어서 녹음합니다.</div>
+ </div>
+</section>
+
 <section>
  <div class="wrap">
   <h2>자주 묻는 질문</h2>
@@ -183,10 +197,10 @@ footer{padding-block:0 calc(40px + env(safe-area-inset-bottom,0px));font-size:13
   <div class="faq">
    <details class="glass"><summary>"유해할 수 있는 앱" 경고가 떠요</summary><p>Play 스토어를 거치지 않은 앱이면 안드로이드가 기본으로 보여 주는 안내입니다. 이 페이지에서 받은 파일이 맞다면 "무시하고 설치"를 눌러 진행하면 됩니다.</p></details>
    <details class="glass"><summary>정말 무료인가요?</summary><p>앱은 무료이고, AI는 Google Gemini의 무료 API 키로 동작합니다. 무료 사용량에는 분당·일일 한도가 있어 한도에 걸리면 앱이 잠시 기다렸다가 자동으로 다시 시도합니다.</p></details>
-   <details class="glass"><summary>녹음과 회의 내용은 어디에 저장되나요?</summary><p>녹음 파일, 전사, 회의록은 모두 내 휴대폰에만 저장됩니다. 받아 적기와 요약을 위해 녹음 내용이 Google Gemini로 전송되며, 무료 등급에서는 Google의 서비스 개선에 쓰일 수 있습니다.</p></details>
+   <details class="glass"><summary>녹음과 회의 내용은 어디에 저장되나요?</summary><p>녹음 파일, 전사, 회의록은 모두 내 휴대폰에만 저장됩니다(iPhone 웹앱은 앱을 삭제하면 기록도 함께 지워집니다). 받아 적기와 요약을 위해 녹음 내용이 Google Gemini로 전송되며, 무료 등급에서는 Google의 서비스 개선에 쓰일 수 있습니다.</p></details>
    <details class="glass"><summary>오래 녹음하면 중간에 끊겨요</summary><p>일부 휴대폰은 배터리 절약을 위해 앱을 멈춥니다. 설정 → 애플리케이션 → AI 회의 녹음기 → 배터리에서 "제한 없음"으로 바꿔 주세요.</p></details>
    <details class="glass"><summary>업데이트는 어떻게 하나요?</summary><p>새 버전이 나오면 이 페이지에서 다시 받아 그대로 설치하세요. 기존 회의 기록과 설정은 유지됩니다.</p></details>
-   <details class="glass"><summary>아이폰에서도 쓸 수 있나요?</summary><p>지금은 안드로이드 전용입니다.</p></details>
+   <details class="glass"><summary>아이폰에서도 쓸 수 있나요?</summary><p>네. App Store 앱 대신 Safari 웹앱으로 씁니다. 기능은 같지만, 녹음 중에는 앱을 화면에 띄워 두어야 합니다. 위의 "iPhone에서는 웹앱으로"를 참고하세요.</p></details>
   </div>
  </div>
 </section>
@@ -205,6 +219,9 @@ footer{padding-block:0 calc(40px + env(safe-area-inset-bottom,0px));font-size:13
   const ua = navigator.userAgent;
   if (/iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)) {
     document.getElementById("iosNote").hidden = false;
+    for (const a of document.querySelectorAll('a[download]')) { a.removeAttribute("download"); a.href = "app/"; a.firstChild.textContent = "iPhone 웹앱 열기"; a.querySelector("use").setAttribute("href", "#i-go"); }
+    document.getElementById("iosBtn").href = "#iphone"; document.getElementById("iosBtn").textContent = "홈 화면 추가 방법";
+    document.getElementById("dlFine").textContent = "iPhone · Safari에서 열고 홈 화면에 추가";
   }
 }
 </script>
