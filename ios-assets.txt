@@ -1,0 +1,11 @@
+661-
+662-
+663:CompileAssetCatalogVariant thinned /Users/runner/work/ai-meeting-recorder/ai-meeting-recorder/source/build/Build/Products/Release-iphoneos/App.app /Users/runner/work/ai-meeting-recorder/ai-meeting-recorder/source/ios/App/App/Assets.xcassets (in target 'App' from project 'App')
+664-    cd /Users/runner/work/ai-meeting-recorder/ai-meeting-recorder/source/ios/App
+665-    /Applications/Xcode_16.4.app/Contents/Developer/usr/bin/actool /Users/runner/work/ai-meeting-recorder/ai-meeting-recorder/source/ios/App/App/Assets.xcassets --compile /Users/runner/work/ai-meeting-recorder/ai-meeting-recorder/source/build/Build/Intermediates.noindex/App.build/Release-iphoneos/App.build/assetcatalog_output/thinned --output-format human-readable-text --notices --warnings --export-dependency-info /Users/runner/work/ai-meeting-recorder/ai-meeting-recorder/source/build/Build/Intermediates.noindex/App.build/Release-iphoneos/App.build/assetcatalog_dependencies_thinned --output-partial-info-plist /Users/runner/work/ai-meeting-recorder/ai-meeting-recorder/source/build/Build/Intermediates.noindex/App.build/Release-iphoneos/App.build/assetcatalog_generated_info.plist_thinned --app-icon AppIcon --compress-pngs --enable-on-demand-resources YES --development-region en --target-device iphone --target-device ipad --minimum-deployment-target 15.0 --platform iphoneos
+666-/* com.apple.actool.compilation-results */
+667-/Users/runner/work/ai-meeting-recorder/ai-meeting-recorder/source/build/Build/Intermediates.noindex/App.build/Release-iphoneos/App.build/assetcatalog_generated_info.plist_thinned
+668-/Users/runner/work/ai-meeting-recorder/ai-meeting-recorder/source/build/Build/Intermediates.noindex/App.build/Release-iphoneos/App.build/assetcatalog_output/thinned/AppIcon60x60@2x.png
+669-/Users/runner/work/ai-meeting-recorder/ai-meeting-recorder/source/build/Build/Intermediates.noindex/App.build/Release-iphoneos/App.build/assetcatalog_output/thinned/AppIcon76x76@2x~ipad.png
+670-/Users/runner/work/ai-meeting-recorder/ai-meeting-recorder/source/build/Build/Intermediates.noindex/App.build/Release-iphoneos/App.build/assetcatalog_output/thinned/Assets.car
+671-
