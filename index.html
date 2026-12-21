@@ -123,7 +123,7 @@ footer{padding-block:0 calc(40px + env(safe-area-inset-bottom,0px));font-size:13
 
  <header class="hero">
   <div>
-   <span class="tag glass"><span class="dot"></span>Android 앱 · iPhone 웹앱 · 무료</span>
+   <span class="tag glass"><span class="dot"></span>Android · iPhone · 무료</span>
    <h1>회의는 녹음만,<br>정리는 AI가.</h1>
    <p class="lead">말하는 동안 화자를 구분해 받아 적고, 1분마다 핵심을 노트로 정리합니다. 회의가 끝나면 결정 사항과 할 일까지 담긴 회의록이 바로 완성됩니다.</p>
    <div class="dl">
@@ -131,7 +131,7 @@ footer{padding-block:0 calc(40px + env(safe-area-inset-bottom,0px));font-size:13
     <a class="ghost" id="iosBtn" href="app/">iPhone에서 사용하기</a>
    </div>
    <div class="fine" id="dlFine">Android 7.0 이상 · 버전 1.3 · 9.8MB · iPhone은 Safari 웹앱</div>
-   <div class="note glass" id="iosNote" hidden>iPhone에서는 앱 파일 대신 웹앱으로 씁니다. 버튼을 눌러 연 뒤 Safari의 공유 버튼에서 <b>홈 화면에 추가</b>를 누르면 앱처럼 설치됩니다.</div>
+   <div class="note glass" id="iosNote" hidden>iPhone 앱은 컴퓨터(Sideloadly)로 설치합니다. 컴퓨터가 없으면 웹앱을 홈 화면에 추가해 쓸 수 있습니다.</div>
   </div>
   <div class="phone">
    <img src="img/home.webp" alt="앱 홈 화면: 날짜별 회의 목록과 새 녹음 버튼" />
@@ -179,14 +179,18 @@ footer{padding-block:0 calc(40px + env(safe-area-inset-bottom,0px));font-size:13
 
 <section id="iphone">
  <div class="wrap">
-  <h2>iPhone에서는 웹앱으로</h2>
-  <p class="sub">App Store 없이 Safari에서 바로 씁니다. 홈 화면에 추가하면 아이콘이 생기고 앱처럼 전체 화면으로 열립니다.</p>
-  <div class="steps">
-   <div class="step glass"><div class="n">1</div><h3>Safari로 열기</h3><p>iPhone의 <b>Safari</b>에서 <a href="app/">웹앱 열기</a>를 누릅니다. 카카오톡 안에서 열렸다면 오른쪽 아래 메뉴에서 "Safari로 열기"를 고르세요.</p></div>
-   <div class="step glass"><div class="n">2</div><h3>홈 화면에 추가</h3><p>아래 가운데의 <b>공유 버튼</b>을 누르고 <b>홈 화면에 추가</b>를 고릅니다. 이제 홈 화면의 아이콘으로 열면 됩니다.</p></div>
-   <div class="step glass"><div class="n">3</div><h3>Gemini 키 입력</h3><p><a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio</a>에서 무료 키를 받아 앱 설정에 붙여넣고, 처음 녹음할 때 마이크를 허용합니다.</p></div>
+  <h2>iPhone에 설치하기</h2>
+  <p class="sub">App Store에 올리기 전이라, 컴퓨터를 이용해 iPhone에 직접 설치합니다. 정식 앱이라 화면을 잠가도 녹음과 정리가 계속됩니다.</p>
+  <div class="dl" style="margin-bottom:22px">
+   <a class="cta" href="AI-Meeting-Recorder.ipa" download>iPhone 앱 파일 받기<svg class="ic"><use href="#i-down"/></svg></a>
   </div>
-  <div class="note glass" style="max-width:none;margin-top:16px"><b>iPhone 사용 시 주의:</b> iPhone은 웹앱을 화면 밖에서 실행하지 않습니다. 녹음하는 동안에는 앱을 화면에 띄워 두세요(녹음 중에는 화면이 자동으로 꺼지지 않습니다). 화면을 잠그거나 다른 앱으로 가면 그동안은 녹음되지 않고, 돌아오면 이어서 녹음합니다.</div>
+  <div class="steps">
+   <div class="step glass"><div class="n">1</div><h3>컴퓨터 준비</h3><p>Windows나 Mac 컴퓨터에 무료 프로그램 <a href="https://sideloadly.io" target="_blank" rel="noopener">Sideloadly</a>를 설치하고, 위의 <b>iPhone 앱 파일</b>(.ipa)을 받습니다. Windows는 Apple 웹사이트의 iTunes도 필요합니다.</p></div>
+   <div class="step glass"><div class="n">2</div><h3>iPhone에 설치</h3><p>iPhone을 케이블로 연결하고, Sideloadly에 앱 파일을 끌어다 놓은 뒤 <b>본인 Apple ID</b>를 입력하고 Start를 누릅니다.</p></div>
+   <div class="step glass"><div class="n">3</div><h3>앱 신뢰하기</h3><p>iPhone <b>설정 → 일반 → VPN 및 기기 관리</b>에서 내 Apple ID를 신뢰합니다. iOS 16 이상은 <b>개인정보 보호 및 보안 → 개발자 모드</b>도 켜 주세요.</p></div>
+  </div>
+  <div class="note glass" style="max-width:none;margin-top:16px"><b>무료 Apple ID로 설치하면 7일마다 다시 설치</b>해야 합니다(Apple 정책). Sideloadly의 자동 갱신을 켜 두면 같은 Wi-Fi에서 컴퓨터가 알아서 연장합니다. 회의 기록은 다시 설치해도 그대로 남습니다.</div>
+  <div class="note glass" style="max-width:none;margin-top:12px"><b>컴퓨터가 없다면:</b> Safari에서 <a href="app/" style="color:var(--cta);font-weight:600">웹앱</a>을 열고 공유 버튼 → <b>홈 화면에 추가</b>로 바로 쓸 수 있습니다. 단 웹앱은 녹음하는 동안 화면을 켜 두어야 합니다.</div>
  </div>
 </section>
 
@@ -200,7 +204,7 @@ footer{padding-block:0 calc(40px + env(safe-area-inset-bottom,0px));font-size:13
    <details class="glass"><summary>녹음과 회의 내용은 어디에 저장되나요?</summary><p>녹음 파일, 전사, 회의록은 모두 내 휴대폰에만 저장됩니다(iPhone 웹앱은 앱을 삭제하면 기록도 함께 지워집니다). 받아 적기와 요약을 위해 녹음 내용이 Google Gemini로 전송되며, 무료 등급에서는 Google의 서비스 개선에 쓰일 수 있습니다.</p></details>
    <details class="glass"><summary>오래 녹음하면 중간에 끊겨요</summary><p>일부 휴대폰은 배터리 절약을 위해 앱을 멈춥니다. 설정 → 애플리케이션 → AI 회의 녹음기 → 배터리에서 "제한 없음"으로 바꿔 주세요.</p></details>
    <details class="glass"><summary>업데이트는 어떻게 하나요?</summary><p>새 버전이 나오면 이 페이지에서 다시 받아 그대로 설치하세요. 기존 회의 기록과 설정은 유지됩니다.</p></details>
-   <details class="glass"><summary>아이폰에서도 쓸 수 있나요?</summary><p>네. App Store 앱 대신 Safari 웹앱으로 씁니다. 기능은 같지만, 녹음 중에는 앱을 화면에 띄워 두어야 합니다. 위의 "iPhone에서는 웹앱으로"를 참고하세요.</p></details>
+   <details class="glass"><summary>아이폰에서도 쓸 수 있나요?</summary><p>네. 위의 "iPhone에 설치하기"대로 컴퓨터를 이용해 앱을 설치합니다. App Store 출시는 Apple 개발자 등록(연 $99) 후 가능하며, 그 전까지 무료 Apple ID 설치는 7일마다 갱신이 필요합니다.</p></details>
   </div>
  </div>
 </section>
@@ -219,9 +223,9 @@ footer{padding-block:0 calc(40px + env(safe-area-inset-bottom,0px));font-size:13
   const ua = navigator.userAgent;
   if (/iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)) {
     document.getElementById("iosNote").hidden = false;
-    for (const a of document.querySelectorAll('a[download]')) { a.removeAttribute("download"); a.href = "app/"; a.firstChild.textContent = "iPhone 웹앱 열기"; a.querySelector("use").setAttribute("href", "#i-go"); }
-    document.getElementById("iosBtn").href = "#iphone"; document.getElementById("iosBtn").textContent = "홈 화면 추가 방법";
-    document.getElementById("dlFine").textContent = "iPhone · Safari에서 열고 홈 화면에 추가";
+    for (const a of document.querySelectorAll('a[download][href$=".apk"]')) { a.removeAttribute("download"); a.href = "#iphone"; a.firstChild.textContent = "iPhone 설치 방법"; a.querySelector("use").setAttribute("href", "#i-go"); }
+    document.getElementById("iosBtn").href = "app/"; document.getElementById("iosBtn").textContent = "웹앱으로 바로 쓰기";
+    document.getElementById("dlFine").textContent = "iPhone 앱 · 컴퓨터로 설치 (iOS 15 이상)";
   }
 }
 </script>
