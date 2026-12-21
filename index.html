@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>AI 회의 녹음기 — 안드로이드 앱 다운로드</title>
+<meta name="description" content="녹음하면 AI가 화자를 구분해 받아 적고, 회의가 끝나면 회의록을 자동으로 정리하는 안드로이드 앱. 무료 Gemini API 키로 동작합니다." />
+<meta name="theme-color" content="#2a1712" />
+<meta property="og:title" content="AI 회의 녹음기" />
+<meta property="og:description" content="녹음하면 AI가 받아 적고, 회의가 끝나면 회의록까지. 안드로이드 앱 무료 다운로드." />
+<meta property="og:image" content="https://gimgihwan127-art.github.io/ai-meeting-recorder/img/og.jpg" />
+<meta property="og:type" content="website" />
+<link rel="icon" href="img/icon.png" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<style>
+:root{--text:#fff8f1;--muted:rgba(255,244,232,.7);--faint:rgba(255,244,232,.45);--line:rgba(255,240,225,.16);--border:rgba(255,240,228,.22);--cta:#fbefb4;--cta-ink:#1f150f;--amber:#f3c98a;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{background:#2a1712;scroll-behavior:smooth}
+body{margin:0;color:var(--text);font:17px/1.6 "Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;letter-spacing:-.01em;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.backdrop{position:fixed;inset:0;z-index:-1;overflow:hidden;background:linear-gradient(170deg,#5a3326,#3a2019 50%,#24130f)}
+.backdrop i{position:absolute;border-radius:50%;filter:blur(70px)}
+.backdrop .b1{width:80vmax;height:80vmax;left:-30vmax;top:-30vmax;background:radial-gradient(circle,rgba(214,112,72,.95),rgba(214,112,72,0) 68%)}
+.backdrop .b2{width:60vmax;height:60vmax;right:-25vmax;top:10vh;background:radial-gradient(circle,rgba(140,156,186,.8),rgba(140,156,186,0) 68%)}
+.backdrop .b3{width:80vmax;height:80vmax;right:-20vmax;bottom:-45vmax;background:radial-gradient(circle,rgba(226,168,78,.85),rgba(226,168,78,0) 68%)}
+.backdrop .b4{width:60vmax;height:60vmax;left:-25vmax;bottom:-10vmax;background:radial-gradient(circle,rgba(150,64,44,.85),rgba(150,64,44,0) 68%)}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(5vw,18px,env(safe-area-inset-left,0px));padding-right:max(5vw,18px,env(safe-area-inset-right,0px))}
+.glass{background:linear-gradient(150deg,rgba(255,248,240,.17),rgba(255,248,240,.05) 60%,rgba(255,248,240,.08));-webkit-backdrop-filter:blur(24px) saturate(140%);backdrop-filter:blur(24px) saturate(140%);border:1px solid var(--border);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 18px 40px rgba(25,10,5,.25)}
+.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+nav.top{display:flex;align-items:center;justify-content:space-between;padding-top:calc(env(safe-area-inset-top,0px) + 18px);padding-bottom:8px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:16px}
+.brand img{width:34px;height:34px;border-radius:10px}
+.navlink{font-size:14px;font-weight:600;color:var(--muted);text-decoration:none;padding:10px 16px;border-radius:999px;border:1px solid var(--border)}
+
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:48px;align-items:center;padding-block:40px 70px}
+.tag{display:inline-flex;align-items:center;gap:8px;padding:7px 15px;border-radius:999px;font-size:14px;font-weight:550;background:rgba(255,246,238,.14);border:1px solid var(--border)}
+.dot{width:8px;height:8px;border-radius:50%;background:#ff7a66}
+h1{font-size:clamp(42px,6.4vw,76px);line-height:1.04;font-weight:800;letter-spacing:-.05em;margin:22px 0 20px;word-break:keep-all}
+.lead{font-size:clamp(17px,1.6vw,20px);color:var(--muted);max-width:30em;margin:0 0 32px;word-break:keep-all}
+.dl{display:flex;flex-wrap:wrap;align-items:center;gap:14px}
+.cta{display:inline-flex;align-items:center;gap:12px;background:var(--cta);color:var(--cta-ink);font-weight:750;font-size:18px;padding:18px 30px;border-radius:999px;text-decoration:none;box-shadow:0 10px 30px rgba(251,239,180,.25);letter-spacing:-.02em}
+.cta:hover{transform:translateY(-1px)}.cta:focus-visible,.navlink:focus-visible,.ghost:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.cta .ic{width:20px;height:20px;stroke-width:2.2}
+.ghost{display:inline-flex;align-items:center;gap:8px;color:var(--text);text-decoration:none;font-weight:600;font-size:15px;padding:16px 22px;border-radius:999px;border:1px solid var(--border)}
+.fine{font-size:14px;color:var(--faint);margin-top:14px}
+.note{margin-top:18px;padding:14px 18px;border-radius:18px;font-size:15px;color:var(--muted);max-width:30em}
+
+.phone{justify-self:center;width:min(330px,82vw);aspect-ratio:390/844;border-radius:52px;padding:11px;background:linear-gradient(160deg,#6b4436,#2b1a14);box-shadow:0 40px 80px rgba(20,6,2,.55),inset 0 0 0 2px rgba(255,220,200,.25);position:relative;transform:rotate(-4deg)}
+.phone img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:42px;display:block}
+.phone::before{content:"";position:absolute;top:22px;left:50%;transform:translateX(-50%);width:28%;height:26px;background:#120a07;border-radius:20px;z-index:2}
+.qr{position:absolute;right:-28px;bottom:40px;transform:rotate(4deg);padding:16px;border-radius:24px;width:170px;text-align:center;font-size:13px;color:var(--muted);line-height:1.4}
+.qr img{width:100%;border-radius:12px;background:#fff;padding:8px;display:block;margin-bottom:10px}
+
+section{padding-block:clamp(40px,6vw,80px)}
+h2{font-size:clamp(30px,4vw,46px);line-height:1.1;font-weight:800;letter-spacing:-.045em;margin:0 0 14px;word-break:keep-all}
+.sub{color:var(--muted);margin:0 0 34px;max-width:36em;word-break:keep-all}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.card{border-radius:30px;padding:26px}
+.card .icon{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;background:rgba(255,246,238,.14);border:1px solid var(--border);margin-bottom:22px}
+.card h3{font-size:21px;line-height:1.25;font-weight:750;letter-spacing:-.03em;margin:0 0 8px;word-break:keep-all}
+.card p{margin:0;font-size:15.5px;color:var(--muted);word-break:keep-all}
+
+.shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.shot figure{margin:0}
+.shot img{width:100%;border-radius:30px;display:block;box-shadow:0 24px 50px rgba(20,6,2,.4);border:1px solid var(--border)}
+.shot figcaption{margin-top:14px;font-weight:650;font-size:16px}
+.shot figcaption span{display:block;font-weight:400;font-size:14.5px;color:var(--muted)}
+
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;counter-reset:s}
+.step{border-radius:30px;padding:26px;position:relative}
+.step .n{width:42px;height:42px;border-radius:50%;background:var(--cta);color:var(--cta-ink);display:grid;place-items:center;font-weight:800;font-size:18px;margin-bottom:20px}
+.step h3{font-size:20px;font-weight:750;letter-spacing:-.03em;margin:0 0 8px}
+.step p{margin:0;font-size:15.5px;color:var(--muted);word-break:keep-all}
+.step a{color:var(--cta);font-weight:600}
+
+.faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+details{border-radius:24px;padding:20px 24px}
+summary{cursor:pointer;font-weight:700;font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-weight:400;font-size:24px;line-height:1;color:var(--muted)}
+details[open] summary::after{content:"−"}
+details p{margin:12px 0 0;color:var(--muted);font-size:15.5px;word-break:keep-all}
+
+.final{border-radius:40px;padding:clamp(32px,5vw,60px);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px;margin-block:20px 60px}
+.final h2{margin:0}
+footer{padding-block:0 calc(40px + env(safe-area-inset-bottom,0px));font-size:13.5px;color:var(--faint);text-align:center}
+
+@media (max-width:900px){
+ .hero{grid-template-columns:1fr;gap:56px;padding-top:24px;text-align:left}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .qr{display:none}
+ .steps{grid-template-columns:1fr}
+ .faq{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+ .grid{grid-template-columns:1fr}
+ .shots{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;margin-inline:calc(-1*max(5vw,18px));padding-inline:max(5vw,18px);padding-bottom:10px}
+ .shot{flex:0 0 72%;scroll-snap-align:center}
+ .cta{width:100%;justify-content:center}
+ .ghost{width:100%;justify-content:center}
+ .phone{transform:none}
+}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="backdrop" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+ <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11.5M7 11l5 5 5-5M5 20h14"/></symbol>
+ <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21.5M8.5 21.5h7"/></symbol>
+ <symbol id="i-moon" viewBox="0 0 24 24"><path d="M19.5 14.5A7.5 7.5 0 0 1 9.5 4.5a7.5 7.5 0 1 0 10 10z"/></symbol>
+ <symbol id="i-notes" viewBox="0 0 24 24"><rect x="5" y="3.5" width="14" height="17" rx="2.5"/><path d="M9 8.5h6M9 12h6M9 15.5h3.5"/></symbol>
+ <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 3.5v11M8 7.5l4-4 4 4M5.5 12.5V18a2.5 2.5 0 0 0 2.5 2.5h8a2.5 2.5 0 0 0 2.5-2.5v-5.5"/></symbol>
+</defs></svg>
+
+<div class="wrap">
+ <nav class="top">
+  <div class="brand"><img src="img/icon.png" alt="" />AI 회의 녹음기</div>
+  <a class="navlink" href="#install">설치 방법</a>
+ </nav>
+
+ <header class="hero">
+  <div>
+   <span class="tag glass"><span class="dot"></span>Android 앱 · 무료</span>
+   <h1>회의는 녹음만,<br>정리는 AI가.</h1>
+   <p class="lead">말하는 동안 화자를 구분해 받아 적고, 1분마다 핵심을 노트로 정리합니다. 회의가 끝나면 결정 사항과 할 일까지 담긴 회의록이 바로 완성됩니다.</p>
+   <div class="dl">
+    <a class="cta" id="dlBtn" href="AI-Meeting-Recorder.apk" download>앱 다운로드<svg class="ic"><use href="#i-down"/></svg></a>
+    <a class="ghost" href="#install">설치 방법 보기</a>
+   </div>
+   <div class="fine">Android 7.0 이상 · 버전 1.3 · 9.8MB</div>
+   <div class="note glass" id="iosNote" hidden>iPhone·iPad에서는 설치할 수 없습니다. 안드로이드 휴대폰에서 이 페이지를 열어 주세요.</div>
+  </div>
+  <div class="phone">
+   <img src="img/home.webp" alt="앱 홈 화면: 날짜별 회의 목록과 새 녹음 버튼" />
+   <div class="qr glass"><img src="img/qr.png" alt="이 페이지로 연결되는 QR 코드" />휴대폰 카메라로 스캔해 바로 다운로드</div>
+  </div>
+ </header>
+</div>
+
+<section>
+ <div class="wrap">
+  <h2>회의에 집중하세요</h2>
+  <p class="sub">받아 적기와 정리는 앱이 합니다. 서버 없이 휴대폰과 Gemini API만으로 동작합니다.</p>
+  <div class="grid">
+   <div class="card glass"><div class="icon"><svg class="ic"><use href="#i-mic"/></svg></div><h3>화자 구분 실시간 전사</h3><p>누가 무슨 말을 했는지 "화자1, 화자2"로 나눠 시간과 함께 기록합니다.</p></div>
+   <div class="card glass"><div class="icon"><svg class="ic"><use href="#i-moon"/></svg></div><h3>화면을 꺼도 계속</h3><p>휴대폰을 엎어 두거나 다른 앱을 써도 녹음과 정리가 멈추지 않습니다.</p></div>
+   <div class="card glass"><div class="icon"><svg class="ic"><use href="#i-notes"/></svg></div><h3>회의록 자동 완성</h3><p>한 줄 요약, 결정 사항, 담당자와 기한이 들어간 할 일 표까지 만들어 줍니다.</p></div>
+   <div class="card glass"><div class="icon"><svg class="ic"><use href="#i-share"/></svg></div><h3>바로 공유</h3><p>회의록, AI 노트, 전체 전사, 녹음 파일을 카톡·메일로 보낼 수 있습니다.</p></div>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="wrap">
+  <h2>이런 화면입니다</h2>
+  <p class="sub">따뜻한 색감의 반투명 카드로, 회의가 끝나면 필요한 내용만 크게 보여 줍니다.</p>
+  <div class="shots">
+   <div class="shot"><figure><img src="img/home.webp" alt="홈 화면" loading="lazy" /><figcaption>회의 기록<span>날짜를 눌러 그날 회의만 보기</span></figcaption></figure></div>
+   <div class="shot"><figure><img src="img/recording.webp" alt="녹음 화면" loading="lazy" /><figcaption>녹음 중<span>실시간 전사와 AI 노트</span></figcaption></figure></div>
+   <div class="shot"><figure><img src="img/minutes.webp" alt="회의록 화면" loading="lazy" /><figcaption>회의록<span>녹음 재생과 함께 확인</span></figcaption></figure></div>
+  </div>
+ </div>
+</section>
+
+<section id="install">
+ <div class="wrap">
+  <h2>3분이면 설치 끝</h2>
+  <p class="sub">Play 스토어가 아닌 파일로 설치하는 앱이라, 처음 한 번만 설치 허용이 필요합니다.</p>
+  <div class="steps">
+   <div class="step glass"><div class="n">1</div><h3>다운로드</h3><p>안드로이드 휴대폰에서 위의 <b>앱 다운로드</b>를 누르고, 받은 파일을 엽니다. 컴퓨터에서 보고 있다면 QR 코드를 스캔하세요.</p></div>
+   <div class="step glass"><div class="n">2</div><h3>설치 허용</h3><p>"출처를 알 수 없는 앱" 안내가 나오면 <b>설정 → 이 출처 허용</b>을 켜고 설치를 누릅니다.</p></div>
+   <div class="step glass"><div class="n">3</div><h3>Gemini 키 입력</h3><p><a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio</a>에서 무료 API 키를 받아 앱 설정에 붙여넣으면 준비 완료입니다.</p></div>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="wrap">
+  <h2>자주 묻는 질문</h2>
+  <p class="sub">설치 전에 알아 두면 좋은 내용입니다.</p>
+  <div class="faq">
+   <details class="glass"><summary>"유해할 수 있는 앱" 경고가 떠요</summary><p>Play 스토어를 거치지 않은 앱이면 안드로이드가 기본으로 보여 주는 안내입니다. 이 페이지에서 받은 파일이 맞다면 "무시하고 설치"를 눌러 진행하면 됩니다.</p></details>
+   <details class="glass"><summary>정말 무료인가요?</summary><p>앱은 무료이고, AI는 Google Gemini의 무료 API 키로 동작합니다. 무료 사용량에는 분당·일일 한도가 있어 한도에 걸리면 앱이 잠시 기다렸다가 자동으로 다시 시도합니다.</p></details>
+   <details class="glass"><summary>녹음과 회의 내용은 어디에 저장되나요?</summary><p>녹음 파일, 전사, 회의록은 모두 내 휴대폰에만 저장됩니다. 받아 적기와 요약을 위해 녹음 내용이 Google Gemini로 전송되며, 무료 등급에서는 Google의 서비스 개선에 쓰일 수 있습니다.</p></details>
+   <details class="glass"><summary>오래 녹음하면 중간에 끊겨요</summary><p>일부 휴대폰은 배터리 절약을 위해 앱을 멈춥니다. 설정 → 애플리케이션 → AI 회의 녹음기 → 배터리에서 "제한 없음"으로 바꿔 주세요.</p></details>
+   <details class="glass"><summary>업데이트는 어떻게 하나요?</summary><p>새 버전이 나오면 이 페이지에서 다시 받아 그대로 설치하세요. 기존 회의 기록과 설정은 유지됩니다.</p></details>
+   <details class="glass"><summary>아이폰에서도 쓸 수 있나요?</summary><p>지금은 안드로이드 전용입니다.</p></details>
+  </div>
+ </div>
+</section>
+
+<div class="wrap">
+ <div class="final glass">
+  <h2>다음 회의부터<br>바로 써 보세요</h2>
+  <a class="cta" href="AI-Meeting-Recorder.apk" download>앱 다운로드<svg class="ic"><use href="#i-down"/></svg></a>
+ </div>
+</div>
+
+<footer class="wrap">AI 회의 녹음기 1.3 · 개인 배포용 안드로이드 앱 · Gemini는 Google의 상표입니다.</footer>
+
+<script>
+{
+  const ua = navigator.userAgent;
+  if (/iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)) {
+    document.getElementById("iosNote").hidden = false;
+  }
+}
+</script>
+</body>
+</html>
