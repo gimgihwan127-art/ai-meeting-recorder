@@ -34,13 +34,15 @@ jobs:
 
       - name: Build (unsigned)
         run: |
-          set -o pipefail
           xcodebuild -version
+          status=0
           xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release \
             -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build \
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
-            build 2>&1 | tee build.log | grep -E "error:|warning: .*MeetingRecorder|BUILD (SUCCEEDED|FAILED)" || true
-          test -d build/Build/Products/Release-iphoneos/App.app
+            build > build.log 2>&1 || status=$?
+          grep -nE "error:|BUILD (SUCCEEDED|FAILED)" build.log | tail -40 || true
+          test -f build/Build/Products/Release-iphoneos/App.app/Assets.car || { echo "Assets.car missing (app icon not compiled)"; status=1; }
+          exit $status
 
       - name: Package .ipa
         run: |
@@ -60,19 +62,21 @@ jobs:
           git pull --rebase origin main
           git push origin HEAD:main
 
-      - name: Save build log on failure
-        if: failure()
+      - name: Save build log
+        if: always()
+        working-directory: .
         run: |
-          cd ..
           LOG=source/build.log
           [ -f "$LOG" ] || echo "no build log" > "$LOG"
-          git fetch origin ci-logs || true
-          git checkout -B ci-logs
-          git rm -rq --cached . || true
-          grep -nE "error:" "$LOG" | head -100 > ios-errors.txt || true
-          tail -300 "$LOG" > ios-build-tail.txt
+          mkdir -p /tmp/logs
+          grep -nE "error:|warning:.*(MeetingRecorder|actool|AppIcon)|BUILD (SUCCEEDED|FAILED)" "$LOG" | head -150 > /tmp/logs/ios-errors.txt || true
+          grep -n -B2 -A8 "CompileAssetCatalog" "$LOG" | head -120 > /tmp/logs/ios-assets.txt || true
+          tail -300 "$LOG" > /tmp/logs/ios-build-tail.txt
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f ios-errors.txt ios-build-tail.txt
-          git commit -m "iOS build log ${GITHUB_SHA::7}"
-          git push -f origin ci-logs
+          git checkout --orphan ci-logs-tmp
+          git rm -rqf --cached . || true
+          cp /tmp/logs/* .
+          git add -f ios-errors.txt ios-assets.txt ios-build-tail.txt
+          git commit -qm "iOS build log ${GITHUB_SHA::7}"
+          git push -f origin HEAD:ci-logs
