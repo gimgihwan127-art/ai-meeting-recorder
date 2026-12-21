@@ -1,0 +1,78 @@
+name: iOS build
+
+on:
+  push:
+    branches: [main]
+    paths: ["source/**", ".github/workflows/ios.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ios-build
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: macos-15
+    defaults:
+      run:
+        working-directory: source
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install
+        run: npm ci
+
+      - name: Sync web app into iOS project
+        run: npx cap sync ios
+
+      - name: Build (unsigned)
+        run: |
+          set -o pipefail
+          xcodebuild -version
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release \
+            -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            build 2>&1 | tee build.log | grep -E "error:|warning: .*MeetingRecorder|BUILD (SUCCEEDED|FAILED)" || true
+          test -d build/Build/Products/Release-iphoneos/App.app
+
+      - name: Package .ipa
+        run: |
+          mkdir -p Payload
+          cp -R build/Build/Products/Release-iphoneos/App.app Payload/
+          zip -qry AI-Meeting-Recorder-unsigned.ipa Payload
+          ls -la AI-Meeting-Recorder-unsigned.ipa
+
+      - name: Publish .ipa to the download site
+        run: |
+          cp AI-Meeting-Recorder-unsigned.ipa ../AI-Meeting-Recorder.ipa
+          cd ..
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add AI-Meeting-Recorder.ipa
+          git commit -m "Build iOS app (${GITHUB_SHA::7})" || exit 0
+          git pull --rebase origin main
+          git push origin HEAD:main
+
+      - name: Save build log on failure
+        if: failure()
+        run: |
+          cd ..
+          LOG=source/build.log
+          [ -f "$LOG" ] || echo "no build log" > "$LOG"
+          git fetch origin ci-logs || true
+          git checkout -B ci-logs
+          git rm -rq --cached . || true
+          grep -nE "error:" "$LOG" | head -100 > ios-errors.txt || true
+          tail -300 "$LOG" > ios-build-tail.txt
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f ios-errors.txt ios-build-tail.txt
+          git commit -m "iOS build log ${GITHUB_SHA::7}"
+          git push -f origin ci-logs
